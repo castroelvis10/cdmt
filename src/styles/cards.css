@@ -1,0 +1,859 @@
+/* =====================================================
+   COLORES DE MI TIERRA
+   DISEÑO UNIFICADO DE TALLERES E INVITADOS
+   ===================================================== */
+
+
+/* -----------------------------------------------------
+   SECCIONES
+   ----------------------------------------------------- */
+
+.cdmt-section {
+  position: relative;
+}
+
+.cdmt-section .section-heading {
+  margin-bottom: 42px;
+}
+
+.cdmt-section-note {
+  margin: 28px auto 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  text-align: center;
+  max-width: 600px;
+}
+
+
+/* -----------------------------------------------------
+   GRILLAS
+   ----------------------------------------------------- */
+
+.cdmt-workshops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.cdmt-participants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+
+/* -----------------------------------------------------
+   TARJETAS DE TALLERES
+   ----------------------------------------------------- */
+
+.cdmt-workshop-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255,255,255,.055),
+      rgba(255,255,255,.012)
+    );
+
+  border: 1px solid rgba(242,209,138,.18);
+  border-radius: 9px;
+
+  box-shadow: 0 12px 35px rgba(0,0,0,.19);
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.cdmt-workshop-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(242,209,138,.48);
+  box-shadow: 0 18px 42px rgba(0,0,0,.3);
+}
+
+
+/* -----------------------------------------------------
+   IMAGEN DE TALLER
+   ----------------------------------------------------- */
+
+.cdmt-workshop-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 190px;
+  overflow: hidden;
+  background: var(--color-panel);
+}
+
+.cdmt-workshop-media::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(
+    transparent,
+    rgba(10,5,4,.48)
+  );
+  pointer-events: none;
+}
+
+.cdmt-workshop-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .5s ease;
+}
+
+.cdmt-workshop-card:hover .cdmt-workshop-media img {
+  transform: scale(1.045);
+}
+
+
+/* -----------------------------------------------------
+   ESTADOS DE LOS TALLERES
+   ----------------------------------------------------- */
+
+.cdmt-workshop-status {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 14px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 7px 12px;
+
+  border-radius: 3px;
+
+  background: rgba(16,8,6,.88);
+  border: 1px solid rgba(242,209,138,.35);
+
+  color: var(--color-gold-light);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+
+  backdrop-filter: blur(8px);
+}
+
+.cdmt-workshop-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+.cdmt-status--open::before {
+  background: #8fc58c;
+}
+
+.cdmt-status--soon::before {
+  background: #d7a34a;
+}
+
+
+/* -----------------------------------------------------
+   CONTENIDO DE LOS TALLERES
+   ----------------------------------------------------- */
+
+.cdmt-workshop-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 23px;
+  min-width: 0;
+}
+
+.cdmt-workshop-category {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--color-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.cdmt-workshop-content h3 {
+  margin: 0;
+
+  color: var(--color-cream);
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(26px, 2.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.cdmt-workshop-description {
+  min-height: 48px;
+  margin: 11px 0 12px;
+
+  color: var(--color-muted);
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.cdmt-workshop-quickinfo {
+  display: flex;
+  align-items: center;
+  min-height: 37px;
+  margin-bottom: 12px;
+  padding: 8px 11px;
+
+  background: rgba(215,163,74,.07);
+  border-left: 2px solid var(--color-gold);
+}
+
+.cdmt-workshop-quickinfo span {
+  color: var(--color-gold-light);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+
+/* -----------------------------------------------------
+   DESPLEGABLES COMPARTIDOS
+   ----------------------------------------------------- */
+
+.cdmt-accordion {
+  width: 100%;
+  margin-top: 3px;
+  border-top: 1px solid rgba(242,209,138,.14);
+}
+
+.cdmt-accordion > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 14px 1px;
+
+  color: var(--color-gold-light);
+
+  cursor: pointer;
+  list-style: none;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: color .2s ease;
+}
+
+.cdmt-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cdmt-accordion > summary::marker {
+  display: none;
+  content: "";
+}
+
+.cdmt-accordion > summary:hover {
+  color: white;
+}
+
+.cdmt-chevron {
+  flex: 0 0 auto;
+  color: var(--color-gold);
+  transition: transform .25s ease;
+}
+
+.cdmt-accordion[open] > summary .cdmt-chevron {
+  transform: rotate(180deg);
+}
+
+.cdmt-accordion-content {
+  padding: 0 0 16px;
+  animation: cdmtReveal .25s ease;
+}
+
+@keyframes cdmtReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* -----------------------------------------------------
+   DETALLES DE TALLERES
+   ----------------------------------------------------- */
+
+.cdmt-detail-intro {
+  margin: 0 0 15px;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.cdmt-detail-list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 17px;
+}
+
+.cdmt-detail-item {
+  display: grid;
+  grid-template-columns: 21px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.cdmt-detail-item > svg {
+  margin-top: 2px;
+  color: var(--color-gold);
+}
+
+.cdmt-detail-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cdmt-detail-item small {
+  color: var(--color-muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+
+.cdmt-detail-item span {
+  color: var(--color-cream);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* -----------------------------------------------------
+   MAESTROS DEL TALLER
+   ----------------------------------------------------- */
+
+.cdmt-workshop-instructor {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  padding: 13px;
+  margin: 13px 0;
+
+  background: rgba(146,36,22,.16);
+  border: 1px solid rgba(189,50,28,.2);
+}
+
+.cdmt-workshop-instructor > svg {
+  flex: 0 0 auto;
+  color: var(--color-gold);
+}
+
+.cdmt-workshop-instructor > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cdmt-workshop-instructor small {
+  color: var(--color-muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.cdmt-workshop-instructor strong {
+  color: var(--color-cream);
+  font-size: 12px;
+}
+
+.cdmt-workshop-instructor a {
+  color: var(--color-gold-light);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+
+/* -----------------------------------------------------
+   PRECIOS
+   ----------------------------------------------------- */
+
+.cdmt-price-section {
+  margin-top: 15px;
+}
+
+.cdmt-detail-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 10px;
+
+  color: var(--color-gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.cdmt-detail-label svg {
+  color: var(--color-gold);
+}
+
+.cdmt-price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 9px;
+}
+
+.cdmt-price-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 12px;
+
+  background: rgba(215,163,74,.07);
+  border: 1px solid rgba(242,209,138,.17);
+  border-radius: 4px;
+}
+
+.cdmt-price-item small {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.cdmt-price-item strong {
+  color: var(--color-gold-light);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+
+/* -----------------------------------------------------
+   INFORMACIÓN PENDIENTE
+   ----------------------------------------------------- */
+
+.cdmt-detail-pending {
+  margin: 8px 0;
+  padding: 12px;
+
+  color: var(--color-muted);
+  background: rgba(255,255,255,.025);
+
+  border-left: 2px solid var(--color-gold);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* -----------------------------------------------------
+   BOTONES DE WHATSAPP
+   ----------------------------------------------------- */
+
+.cdmt-workshop-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 12px 16px;
+
+  color: var(--color-ink);
+
+  background: var(--gradient-gold);
+
+  border-radius: 4px;
+
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+
+  transition:
+    transform .2s ease,
+    filter .2s ease,
+    box-shadow .2s ease;
+}
+
+.cdmt-workshop-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 20px rgba(215,163,74,.17);
+}
+
+.cdmt-workshop-button svg {
+  flex: 0 0 auto;
+}
+
+
+/* =====================================================
+   ARTISTAS Y MAESTROS
+   ===================================================== */
+
+
+/* -----------------------------------------------------
+   TARJETAS DE PARTICIPANTES
+   ----------------------------------------------------- */
+
+.cdmt-person-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      150deg,
+      rgba(255,255,255,.055),
+      rgba(255,255,255,.012)
+    );
+
+  border: 1px solid rgba(242,209,138,.18);
+  border-radius: 8px;
+
+  box-shadow: 0 12px 35px rgba(0,0,0,.17);
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+}
+
+.cdmt-person-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(242,209,138,.43);
+  box-shadow: 0 18px 40px rgba(0,0,0,.26);
+}
+
+
+/* -----------------------------------------------------
+   ZONA VISUAL DE PARTICIPANTES
+   ----------------------------------------------------- */
+
+.cdmt-person-media {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 160px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(146,36,22,.35),
+      transparent 70%
+    ),
+    linear-gradient(
+      145deg,
+      #32150d,
+      #110806
+    );
+}
+
+.cdmt-person-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-bottom: 1px solid rgba(242,209,138,.2);
+
+  pointer-events: none;
+}
+
+.cdmt-person-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: 100%;
+  height: 100%;
+}
+
+.cdmt-person-placeholder > span {
+  display: grid;
+  place-items: center;
+
+  width: 68px;
+  height: 68px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(242,209,138,.48);
+
+  background: radial-gradient(
+    circle,
+    rgba(215,163,74,.23),
+    rgba(146,36,22,.22)
+  );
+
+  color: var(--color-gold-light);
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.cdmt-person-placeholder small {
+  color: rgba(242,209,138,.55);
+  font-size: 8px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.cdmt-person-photo {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  background: #120906;
+}
+
+
+/* -----------------------------------------------------
+   INFORMACIÓN DE PARTICIPANTES
+   ----------------------------------------------------- */
+
+.cdmt-person-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  min-width: 0;
+  padding: 20px;
+}
+
+.cdmt-person-role {
+  color: var(--color-gold);
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: .13em;
+  text-transform: uppercase;
+
+  line-height: 1.5;
+}
+
+.cdmt-person-content h3 {
+  margin: 8px 0;
+
+  color: var(--color-cream);
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.08;
+
+  overflow-wrap: anywhere;
+}
+
+.cdmt-person-summary {
+  min-height: 54px;
+  margin: 0 0 13px;
+
+  color: var(--color-muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.cdmt-person-accordion {
+  margin-top: auto;
+}
+
+
+/* -----------------------------------------------------
+   TRAYECTORIA Y CONTACTOS
+   ----------------------------------------------------- */
+
+.cdmt-person-highlights {
+  margin: 4px 0 16px;
+}
+
+.cdmt-person-highlights ul {
+  margin: 0;
+  padding-left: 17px;
+
+  color: var(--color-muted);
+
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.cdmt-person-highlights li {
+  padding-left: 3px;
+  margin-bottom: 6px;
+}
+
+.cdmt-person-highlights li::marker {
+  color: var(--color-gold);
+}
+
+.cdmt-person-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 13px;
+}
+
+.cdmt-person-links .cdmt-detail-label {
+  flex-basis: 100%;
+  margin-bottom: 0;
+}
+
+.cdmt-person-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 10px;
+
+  color: var(--color-gold-light);
+
+  background: rgba(215,163,74,.07);
+  border: 1px solid rgba(242,209,138,.18);
+  border-radius: 4px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease;
+}
+
+.cdmt-person-link:hover {
+  background: rgba(215,163,74,.15);
+  border-color: rgba(242,209,138,.4);
+}
+
+.cdmt-person-link svg {
+  flex: 0 0 auto;
+  color: var(--color-gold);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+
+/* TABLETS Y LAPTOPS PEQUEÑAS */
+
+@media (max-width: 980px) {
+
+  .cdmt-participants-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .cdmt-workshops-grid {
+    gap: 18px;
+  }
+
+}
+
+
+/* CELULARES */
+
+@media (max-width: 620px) {
+
+  .cdmt-workshops-grid,
+  .cdmt-participants-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .cdmt-section .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .cdmt-workshop-media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .cdmt-workshop-content {
+    padding: 19px;
+  }
+
+  .cdmt-workshop-description {
+    min-height: 0;
+  }
+
+  .cdmt-person-media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .cdmt-person-content {
+    padding: 19px;
+  }
+
+  .cdmt-person-summary {
+    min-height: 0;
+  }
+
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cdmt-workshop-card,
+  .cdmt-person-card,
+  .cdmt-workshop-media img,
+  .cdmt-accordion *,
+  .cdmt-workshop-button {
+    transition: none !important;
+    animation: none !important;
+  }
+
+}
