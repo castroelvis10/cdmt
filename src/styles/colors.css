@@ -1,0 +1,20 @@
+/* PALETA CENTRALIZADA: modifica estos valores para cambiar toda la identidad visual. */
+:root {
+  --color-ink: #100806;
+  --color-ink-soft: #170c09;
+  --color-panel: #21100b;
+  --color-panel-light: #2c160f;
+  --color-brown: #3b1b10;
+  --color-red: #922416;
+  --color-red-bright: #bd321c;
+  --color-flame: #e45a27;
+  --color-gold: #d7a34a;
+  --color-gold-light: #f2d18a;
+  --color-cream: #f4ead8;
+  --color-muted: #b8a795;
+  --color-line: rgba(242, 209, 138, .22);
+  --color-white-soft: rgba(255, 248, 237, .88);
+  --shadow-warm: 0 22px 70px rgba(0, 0, 0, .42);
+  --gradient-fire: linear-gradient(135deg, #e45a27 0%, #b82d19 45%, #6f170f 100%);
+  --gradient-gold: linear-gradient(135deg, #f2d18a, #d7a34a 55%, #9f6122);
+}

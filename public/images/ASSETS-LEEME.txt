@@ -1,0 +1,10 @@
+IMÁGENES INCLUIDAS
+- branding/logo-colores-mi-tierra.png: recorte del encabezado del afiche de Carnavalito Coya enviado por el usuario.
+- posters/afiche-la-salamanca.webp: afiche principal.
+- posters/carnavalito-coya.webp: afiche complementario.
+- posters/chamame.webp: afiche complementario.
+- posters/teaser-la-salamanca.webp: teaser de la obra.
+- posters/teaser-academia.webp: pieza promocional de la academia.
+- academy/: fotografías proporcionadas de bailarines, ensayos y presentaciones.
+
+Las imágenes de talleres son ilustrativas y reutilizan material visual de los afiches y fotografías proporcionados.
