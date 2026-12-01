@@ -16,7 +16,7 @@ export const workshops = [
     status: "Inscripciones abiertas",
     statusType: "open",
 
-    quickInfo: "Con Erika Claros & Pablo Lavadenz",
+    quickInfo: "En los ambientes de la Escuela de Danza y Arte Colores de Mi Tierra.",
 
     detailsIntro:
       "Tres horas de aprendizaje y práctica, abiertas al público general.",
@@ -27,7 +27,7 @@ export const workshops = [
     venue: "Paccieri entre Lanza y Antezana (acera sud)",
     audience: "Abierto al público general",
 
-    instructors: "Erika Claros & Pablo Lavadenz",
+    
 
     prices: [
       { label: "Individual", amount: "Bs 65" },
